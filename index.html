@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>mon a</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+         :root {
+            --bg: #f3e3c3;
+            /* nền giấy cũ */
+            --card-bg: #fff8ed;
+            /* thẻ nền vàng nhạt */
+            --primary: #b97a56;
+            /* nâu cam cổ điển */
+            --dark: #4e2e1e;
+            --radius: 12px;
+            --shadow: 0 16px 50px rgba(120, 80, 40, .10);
+            --header-bg: linear-gradient(90deg, #7c4a21 0%, #b97a56 100%);
+            --text-light: #f9e7c2;
+            --border: #e2c9a0;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', 'Arial', 'Tahoma', 'DejaVu Sans', 'Liberation Sans', 'sans-serif', 'Georgia', 'Times New Roman', Times, serif;
+            background: var(--bg) url('https://www.transparenttextures.com/patterns/old-mathematics.png');
+            color: #4e2e1e;
+            padding-bottom: 140px;
+            min-height: 100vh;
+        }
+        /* header */
+        
+        .site-header {
+            background: var(--header-bg);
+            color: var(--text-light);
+            padding: 12px 12px 8px 12px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            font-size: 1.08rem;
+            box-shadow: 0 2px 16px rgba(120, 80, 40, .10);
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .site-header .inner {
+            max-width: 1024px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .logo a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 8px;
+            display: block;
+        }
+        
+        .search-form {
+            flex: 1;
+            min-width: 180px;
+            display: flex;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fff;
+            margin: 4px 0;
+        }
+        
+        .search-form input {
+            flex: 1;
+            border: none;
+            padding: 10px 12px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-form button {
+            background: #2f8f00;
+            border: none;
+            padding: 0 16px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background .2s;
+        }
+        
+        .search-form button:active {
+            background: #267700;
+        }
+        
+        .main-nav {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-family: inherit;
+        }
+        
+        .main-nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            white-space: nowrap;
+            padding: 10px;
+            display: block;
+            transition: background .2s;
+            letter-spacing: 0.5px;
+        }
+        
+        .main-nav a:active {
+            background: rgba(255, 230, 109, .2);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 8px 12px;
+            margin-left: auto;
+            line-height: 1;
+        }
+        
+        @media (max-width:900px) {
+            .main-nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--header-bg);
+                flex-direction: column;
+                gap: 0;
+                display: none;
+                transform: translateY(-10px);
+                opacity: 0;
+                transition: transform .3s ease, opacity .3s ease;
+            }
+            .main-nav.show {
+                display: flex;
+                transform: translateY(0);
+                opacity: 1;
+            }
+            .main-nav a {
+                padding: 12px 16px;
+                border-top: 1px solid rgba(255, 230, 109, .2);
+                font-size: 1rem;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .search-form {
+                order: 3;
+                width: 100%;
+                margin: 8px 0;
+            }
+        }
+        
+        h2 {
+            margin: 20px 12px 8px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            position: relative;
+            font-family: inherit;
+            color: #7c4a21;
+            text-shadow: 0 1px 0 #f9e7c2, 0 2px 2px #e2c9a0;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #e2c9a0, #b97a56);
+            border-radius: 2px;
+            opacity: 0.7;
+        }
+        
+        .section {
+            padding: 4px 12px 16px;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            padding: 0 4px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(120, 80, 40, .10);
+            border: 1.5px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            min-height: 320px;
+            display: block;
+            transition: box-shadow .2s, transform .2s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 32px rgba(120, 80, 40, .18);
+            transform: translateY(-2px) scale(1.01);
+        }
+        
+        .card.hidden {
+            display: none;
+        }
+        
+        .card img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+            background: #eee;
+        }
+        
+        .info {
+            padding: 12px 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            font-family: inherit;
+        }
+        
+        .name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0;
+            font-family: inherit;
+        }
+        
+        .price {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0;
+            color: #8c5a1b;
+        }
+        
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .qty-control button {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--border);
+            background: var(--primary);
+            color: #fff8ed;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            font-size: 1.2rem;
+            transition: background .2s, color .2s;
+        }
+        
+        .qty-control button:active {
+            background: #e2c9a0;
+            color: #b97a56;
+        }
+        
+        .qty-display {
+            min-width: 28px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .btn-add {
+            margin-top: 10px;
+            background: linear-gradient(90deg, #b97a56 60%, #e2c9a0 100%);
+            color: #4e2e1e;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+            transition: background .2s, color .2s;
+            box-shadow: 0 2px 8px rgba(120, 80, 40, .07);
+        }
+        
+        .btn-add:active {
+            background: #e2c9a0;
+            color: #b97a56;
+        }
+        /* cart bar */
+        
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #f9e7c2;
+            border-top: 2px solid var(--border);
+            padding: 12px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            justify-content: space-between;
+            box-shadow: 0 -8px 30px rgba(120, 80, 40, .10);
+            z-index: 100;
+            font-size: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .cart-summary {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex: 1 1 200px;
+        }
+        
+        .cart-count {
+            background: var(--primary);
+            color: #fff8ed;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            min-width: 36px;
+            text-align: center;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+        }
+        
+        .total {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(90deg, #b97a56 60%, #e2c9a0 100%);
+            border: 1px solid var(--border);
+            color: #4e2e1e;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+            transition: background .2s, color .2s;
+            box-shadow: 0 2px 8px rgba(120, 80, 40, .07);
+        }
+        
+        .checkout-btn:active {
+            background: #e2c9a0;
+            color: #b97a56;
+        }
+        
+        .cart-details {
+            width: 100%;
+            max-height: 260px;
+            overflow: auto;
+            margin-top: 10px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #f3e3c3;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            gap: 10px;
+            font-size: .95rem;
+            border: 1px solid var(--border);
+        }
+        
+        .cart-item .left {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .cart-item .name {
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .cart-item .qty-inner {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .cart-item button {
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: .9rem;
+            transition: background .2s;
+        }
+        
+        .cart-item button:active {
+            background: #e66b3f;
+        }
+        
+        .remove {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 6px;
+            color: #666;
+        }
+        
+        .remove:active {
+            color: #333;
+        }
+        
+        .floating-plus {
+            position: absolute;
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: .9rem;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(0) scale(1);
+            z-index: 1000;
+            white-space: nowrap;
+            animation: plusAnim .8s ease-out forwards;
+        }
+        
+        @keyframes plusAnim {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            60% {
+                opacity: 1;
+                transform: translateY(-25px) scale(1.1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-45px) scale(.9);
+            }
+        }
+        
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            z-index: 9999;
+            will-change: transform, opacity;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 20px;
+            font-size: 1rem;
+            color: #666;
+            display: none;
+        }
+        
+        .no-results.show {
+            display: block;
+        }
+        
+        @media (max-width:800px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .cart-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .checkout-btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width:600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="inner">
+            <div class="logo"><a href="/">🍔 Ăn Vặt</a></div>
+            <form class="search-form" role="search" id="search-form">
+                <input type="text" placeholder="Bạn muốn mua gì?" aria-label="Tìm kiếm" id="search-input" />
+                <button aria-label="Tìm kiếm">🔍</button>
+            </form>
+            <nav class="main-nav">
+                <a href="#">Trang chủ</a>
+                <a href="#">Liên hệ</a>
+            </nav>
+            <button class="mobile-toggle" aria-label="Mở menu">☰</button>
+        </div>
+    </header>
+
+    <div class="no-results" id="no-results">Không tìm thấy sản phẩm nào.</div>
+
+    <!-- Gà & hải sản -->
+    <h2 class="section">GÀ & HẢI SẢN</h2>
+    <div class="section">
+        <div class="grid">
+            <!-- Gà cay phủ phô mai -->
+            <div class="card" data-name="Gà cay phủ phô mai" data-price="65">
+                <img src="ga1.jpg" alt="Gà cay phủ phô mai" loading="lazy" />
+                <div class="info">
+                    <p class="name">Gà cay phủ phô mai</p>
+                    <p class="price">65K</p>
+                    <div class="qty-control">
+                        <button class="dec">-</button>
+                        <div class="qty-display">1</div>
+                        <button class="inc">+</button>
+                    </div>
+                    <button class="btn-add">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <!-- Mì tỏi phô mai -->
+            <div class="card" data-name="Mì tỏi phô mai" data-price="65">
+                <img src="ga2.jpg" alt="Mì tỏi phô mai" loading="lazy" />
+                <div class="info">
+                    <p class="name">Mì tỏi phô mai</p>
+                    <p class="price">65K</p>
+                    <div class="qty-control">
+                        <button class="dec">-</button>
+                        <div class="qty-display">1</div>
+                        <button class="inc">+</button>
+                    </div>
+                    <button class="btn-add">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <!-- Sụn gà chiên giòn -->
+            <div class="card" data-name="Sụn gà chiên giòn" data-price="50">
+                <img src="ga3.jpg" alt="Sụn gà chiên giòn" loading="lazy" />
+                <div class="info">
+                    <p class="name">Sụn gà chiên giòn</p>
+                    <p class="price">50K</p>
+                    <div class="qty-control">
+                        <button class="dec">-</button>
+                        <div class="qty-display">1</div>
+                        <button class="inc">+</button>
+                    </div>
+                    <button class="btn-add">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <!-- Gà popcorn -->
+            <div class="card" data-name="Gà popcorn" data-price="50">
+                <img src="ga4.jpg" alt="Gà popcorn" loading="lazy" />
+                <div class="info">
+                    <p class="name">Gà popcorn</p>
+                    <p class="price">50K</p>
+                    <div class="qty-control">
+                        <button class="dec">-</button>
+                        <div class="qty-display">1</div>
+                        <button class="inc">+</button>
+                    </div>
+                    <button class="btn-add">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <!-- Bạch tuộc chiên -->
+            <div class="card" data-name="Bạch tuộc chiên" data-price="60">
+                <img src="ga5.jpg" alt="Bạch tuộc chiên" loading="lazy" />
+                <div class="info">
+                    <p class="name">Bạch tuộc chiên</p>
+                    <p class="price">60K</p>
+                    <div class="qty-control">
+                        <button class="dec">-</button>
+                        <div class="qty-display">1</div>
+                        <button class="inc">+</button>
+                    </div>
+                    <button class="btn-add">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <!-- Chân gà rút xương chiên -->
+            <div class="card" data-name="Chân gà rút xương chiên" data-price="60">
+                <img src="ga6.jpg" alt="Chân gà rút xương chiên" loading="lazy" />
+                <div class="info">
+                    <p class="name">Chân gà rút xương chiên</p>
+                    <p class="price">60K</p>
+                    <div class="qty-control">
+                        <button class="dec">-</button>
+                        <div class="qty-display">1</div>
+                        <button class="inc">+</button>
+                    </div>
+                    <button class="btn-add">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <!-- Mực vòng chiên xù -->
+            <div class="card" data-name="Mực vòng chiên xù" data-price="60">
+                <img src="ga7.jpg" alt="Mực vòng chiên xù" loading="lazy" />
+                <div class="info">
+                    <p class="name">Mực vòng chiên xù</p>
+                    <p class="price">60K</p>
+                    <div class="qty-control">
+                        <button class="dec">-</button>
+                        <div class="qty-display">1</div>
+                        <button class="inc">+</button>
+                    </div>
+                    <button class="btn-add">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <!-- Gà sốt tỏi best seller -->
+            <div class="card" data-name="Gà sốt tỏi" data-price="65">
+                <img src="ga8.jpg" alt="Gà sốt tỏi" loading="lazy" />
+                <div class="info">
+                    <p class="name">🔥 Gà sốt tỏi <span style='color:#ff7f50;font-size:0.95em;font-weight:bold;'>(Best Seller)</span></p>
+                    <p class="price">65K</p>
+                    <div class="qty-control">
+                        <button class="dec">-</button>
+                        <div class="qty-display">1</div>
+                        <button class="inc">+</button>
+                    </div>
+                    <button class="btn-add">Thêm vào giỏ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Khoai -->
+    <h2 class="section">KHOAI TÂY</h2>
+    <div class="section">
+        <div class="grid">
+            <div class="card" data-name="Khoai chiên" data-price="27">
+                <img src="khoai1.jpg" alt="Khoai chiên" loading="lazy" />
+                <div class="info">
+                    <p class="name">Khoai chiên</p>
+                    <p class="price">27K</p>
+                    <div class="qty-control">
+                        <button class="dec">-</button>
+                        <div class="qty-display">1</div>
+                        <button class="inc">+</button>
+                    </div>
+                    <button class="btn-add">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card" data-name="Khoai phô mai" data-price="30">
+                <img src="khoai2.jpg " alt=" Khoai phô mai " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Khoai phô mai</p>
+                    <p class="price ">30K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card " data-name="Khoai lắc bột " data-price="30 ">
+                <img src="khoai3.jpg " alt="Khoai lắc bột " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Khoai lắc bột</p>
+                    <p class="price ">30K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card " data-name="Khoai lắc xí muội " data-price="30 ">
+                <img src=" khoai4.jpg " alt="Khoai lắc xí muội " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Khoai lắc xí muội</p>
+                    <p class="price ">30K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Xúc xích / Hot dog -->
+    <h2 class="section ">XÚC XÍCH / HOT DOG</h2>
+    <div class="section ">
+        <div class="grid ">
+            <div class="card " data-name="Xúc xích thường " data-price="10 ">
+                <img src="ss1.jpg" alt="Xúc xích thường " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Xúc xích thường</p>
+                    <p class="price ">10K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card " data-name="Xúc xích phô mai " data-price="15 ">
+                <img src="ss2.jpg" alt="Xúc xích phô mai " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Xúc xích phô mai</p>
+                    <p class="price ">15K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card " data-name="Hot dog đặc biệt " data-price="25 ">
+                <img src="ss3.jpg" alt="Hot dog đặc biệt " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Hot dog đặc biệt</p>
+                    <p class="price ">25K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trà -->
+    <h2 class="section ">TRÀ SỮA & TRÀ TRÁI CÂY</h2>
+    <div class="section ">
+        <div class="grid ">
+            <div class="card " data-name="Trà sữa truyền thống " data-price="16 ">
+                <img src="tra1.jpg" alt="Trà sữa truyền thống " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Trà sữa truyền thống</p>
+                    <p class="price ">16K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card " data-name="Trà đào " data-price="18 ">
+                <img src="tra2.jpg" alt="Trà đào " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Trà đào</p>
+                    <p class="price ">18K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card " data-name="Trà vải " data-price="18 ">
+                <img src="tra3.jpg" alt="Trà vải " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Trà vải</p>
+                    <p class="price ">18K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card " data-name="Trà tắc xí muội " data-price="18 ">
+                <img src="tra4.jpg" alt="Trà tắc xí muội " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Trà tắc xí muội</p>
+                    <p class="price ">18K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card " data-name="Trà sữa thạch nhà làm " data-price="20 ">
+                <img src="tra5.jpg" alt="Trà sữa thạch nhà làm " loading="lazy " />
+                <div class="info ">
+                    <p class="name ">Trà sữa thạch nhà làm</p>
+                    <p class="price ">20K</p>
+                    <div class="qty-control ">
+                        <button class="dec ">-</button>
+                        <div class="qty-display ">1</div>
+                        <button class="inc ">+</button>
+                    </div>
+                    <button class="btn-add ">Thêm vào giỏ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- giỏ hàng bar -->
+    <div class="cart-bar" aria-label="Giỏ hàng">
+        <div class="cart-summary">
+            <div class="cart-count" id="cart-count">0</div>
+            <div class="total" id="cart-total">Tổng 0đ:</div>
+        </div>
+        <button class="checkout-btn" id="checkout-btn">Thanh toán</button>
+        <div class="cart-details" id="cart-details"></div>
+    </div>
+
+    <template id="cart-item-template">
+    <div class="cart-item">
+      <div class="left">
+        <div class="name"></div>
+      </div>
+      <div class="qty-inner">
+        <button class="dec">-</button>
+        <div class="qty-display">1</div>
+        <button class="inc">+</button>
+      </div>
+      <div class="price"></div>
+      <button class="remove" aria-label="Xóa">✕</button>
+    </div>
+  </template>
+
+    <script>
+        // Prevent duplicate events
+        function handleInteraction(e, callback) {
+            // Chỉ xử lý một sự kiện duy nhất: nếu là touchstart thì đánh dấu để click không xử lý nữa
+            if (e.type === 'touchstart') {
+                e.preventDefault();
+                window.__touched = true;
+                callback();
+            } else if (e.type === 'click') {
+                if (window.__touched) {
+                    window.__touched = false;
+                    return;
+                }
+                callback();
+            } else {
+                callback();
+            }
+        }
+
+        // Helpers
+        const mobileToggle = document.querySelector(".mobile-toggle");
+        const mainNav = document.querySelector(".main-nav");
+
+        const updateAria = () => {
+            const expanded = mainNav && mainNav.classList.contains("show");
+            if (mobileToggle) {
+                mobileToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+            }
+        };
+
+        const closeMenu = () => {
+            if (mainNav) mainNav.classList.remove("show");
+            updateAria();
+        };
+        const toggleMenu = () => {
+            if (mainNav) mainNav.classList.toggle("show");
+            updateAria();
+        };
+        const handleIntent = (e, fn) => {
+            if (typeof handleInteraction === "function") {
+                handleInteraction(e, fn);
+            } else {
+                // fallback nếu handleInteraction không định nghĩa
+                e.preventDefault();
+                fn();
+            }
+        };
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('touchstart', e => {
+                handleIntent(e, toggleMenu);
+            }, {
+                passive: false
+            });
+            mobileToggle.addEventListener('click', e => {
+                handleIntent(e, toggleMenu);
+            });
+        }
+        ["click", "touchstart"].forEach(evt => {
+            document.addEventListener(evt, e => {
+                if (!e.target.closest(".main-nav") && !e.target.closest(".mobile-toggle")) {
+                    closeMenu();
+                }
+            });
+        });
+        if (mainNav) {
+            mainNav.querySelectorAll("a").forEach(link => {
+                link.addEventListener('touchstart', e => {
+                    handleIntent(e, closeMenu);
+                }, {
+                    passive: false
+                });
+                link.addEventListener('click', e => {
+                    handleIntent(e, closeMenu);
+                });
+            });
+        }
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+                closeMenu();
+            }
+        });
+
+        const searchForm = document.getElementById("search-form");
+        const searchInput = document.getElementById("search-input");
+        const noResults = document.getElementById("no-results");
+
+        function performSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            const cards = document.querySelectorAll(".card");
+            let hasResults = false;
+            cards.forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                if (query === "" || name.includes(query)) {
+                    card.classList.remove("hidden");
+                    hasResults = true;
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
+            noResults.classList.toggle("show", !hasResults && query !== "");
+            document.querySelectorAll(".section").forEach(section => {
+                const grid = section.querySelector(".grid");
+                const visibleCards = grid.querySelectorAll(".card:not(.hidden)");
+                section.style.display = visibleCards.length > 0 || query === "" ? "block" : "none";
+            });
+        }
+        searchForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            performSearch();
+        });
+        searchInput.addEventListener("input", performSearch);
+        searchForm.querySelector("button").addEventListener("touchstart", (e) => {
+            handleIntent(e, performSearch);
+        }, {
+            passive: false
+        });
+        searchForm.querySelector("button").addEventListener("click", (e) => {
+            handleIntent(e, performSearch);
+        });
+
+        const cart = [];
+        const cartCountEl = document.getElementById("cart-count");
+        const cartTotalEl = document.getElementById("cart-total");
+        const cartDetailsEl = document.getElementById("cart-details");
+
+        function formatVND(n) {
+            return n + "K";
+        }
+
+        function updateCartDisplay() {
+            let total = 0;
+            cartDetailsEl.innerHTML = "";
+            cart.forEach((item, idx) => {
+                total += item.price * item.qty;
+                const tpl = document.getElementById("cart-item-template");
+                const clone = tpl.content.firstElementChild.cloneNode(true);
+                clone.querySelector(".name").innerText = item.name;
+                clone.querySelector(".qty-display").innerText = item.qty;
+                clone.querySelector(".price").innerText = formatVND(item.price * item.qty);
+                const incBtn = clone.querySelector(".inc");
+                const decBtn = clone.querySelector(".dec");
+                const removeBtn = clone.querySelector(".remove");
+                incBtn.addEventListener("touchstart", (e) => {
+                    handleIntent(e, () => {
+                        item.qty++;
+                        updateCartDisplay();
+                    });
+                }, {
+                    passive: false
+                });
+                incBtn.addEventListener("click", (e) => {
+                    handleIntent(e, () => {
+                        item.qty++;
+                        updateCartDisplay();
+                    });
+                });
+                decBtn.addEventListener("touchstart", (e) => {
+                    handleIntent(e, () => {
+                        if (item.qty > 1) item.qty--;
+                        else cart.splice(idx, 1);
+                        updateCartDisplay();
+                    });
+                }, {
+                    passive: false
+                });
+                decBtn.addEventListener("click", (e) => {
+                    handleIntent(e, () => {
+                        if (item.qty > 1) item.qty--;
+                        else cart.splice(idx, 1);
+                        updateCartDisplay();
+                    });
+                });
+                removeBtn.addEventListener("touchstart", (e) => {
+                    handleIntent(e, () => {
+                        cart.splice(idx, 1);
+                        updateCartDisplay();
+                    });
+                }, {
+                    passive: false
+                });
+                removeBtn.addEventListener("click", (e) => {
+                    handleIntent(e, () => {
+                        cart.splice(idx, 1);
+                        updateCartDisplay();
+                    });
+                });
+                cartDetailsEl.appendChild(clone);
+            });
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            cartCountEl.innerText = totalQty;
+            cartTotalEl.innerText = `Tổng: ${formatVND(total)}`;
+        }
+
+        function showFloatingPlus(button) {
+            const rect = button.getBoundingClientRect();
+            const plus = document.createElement("div");
+            plus.className = "floating-plus";
+            plus.innerText = "+1";
+            document.body.appendChild(plus);
+            plus.style.left = `${rect.left + rect.width / 2 - plus.offsetWidth / 2}px`;
+            plus.style.top = `${rect.top - 10}px`;
+            plus.addEventListener("animationend", () => plus.remove());
+        }
+
+        function confetti(x, y, count = 18) {
+            const colors = ["#ffbe0b", "#fb5607", "#ff006e", "#8338ec", "#3a86ff"];
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement("div");
+                piece.className = "confetti-piece";
+                document.body.appendChild(piece);
+                const size = 6 + Math.random() * 6;
+                piece.style.width = piece.style.height = size + "px";
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2 + Math.random() * 2;
+                const vx = Math.cos(angle) * speed;
+                const vy = Math.sin(angle) * speed - 1.5;
+                let life = 0;
+
+                function frame() {
+                    life++;
+                    piece.style.transform = `translate(${x + vx * life}px, ${y + vy * life + life * 0.3}px) rotate(${life * 8}deg)`;
+                    piece.style.opacity = Math.max(1 - life / 35, 0);
+                    if (life < 35) requestAnimationFrame(frame);
+                    else piece.remove();
+                }
+                frame();
+            }
+        }
+
+        document.querySelectorAll(".card").forEach(card => {
+            const incBtn = card.querySelector(".inc");
+            const decBtn = card.querySelector(".dec");
+            const qtyDisplay = card.querySelector(".qty-display");
+            const addBtn = card.querySelector(".btn-add");
+            let qty = 1;
+            const syncQty = () => {
+                qtyDisplay.innerText = qty;
+            };
+            incBtn.addEventListener("touchstart", (e) => {
+                handleIntent(e, () => {
+                    qty++;
+                    syncQty();
+                });
+            }, {
+                passive: false
+            });
+            incBtn.addEventListener("click", (e) => {
+                handleIntent(e, () => {
+                    qty++;
+                    syncQty();
+                });
+            });
+            decBtn.addEventListener("touchstart", (e) => {
+                handleIntent(e, () => {
+                    if (qty > 1) qty--;
+                    syncQty();
+                });
+            }, {
+                passive: false
+            });
+            decBtn.addEventListener("click", (e) => {
+                handleIntent(e, () => {
+                    if (qty > 1) qty--;
+                    syncQty();
+                });
+            });
+            addBtn.addEventListener("touchstart", (e) => {
+                handleIntent(e, () => {
+                    const name = card.dataset.name;
+                    const price = parseInt(card.dataset.price, 10) || 0;
+                    if (!name) return;
+                    const existing = cart.find(i => i.name === name);
+                    if (existing) {
+                        existing.qty += qty;
+                    } else {
+                        cart.push({
+                            name,
+                            price,
+                            qty
+                        });
+                    }
+                    qty = 1;
+                    syncQty();
+                    updateCartDisplay();
+                    showFloatingPlus(addBtn);
+                    const rect = addBtn.getBoundingClientRect();
+                    confetti(rect.left + rect.width / 2, rect.top, 18);
+                });
+            }, {
+                passive: false
+            });
+            addBtn.addEventListener("click", (e) => {
+                handleIntent(e, () => {
+                    const name = card.dataset.name;
+                    const price = parseInt(card.dataset.price, 10) || 0;
+                    if (!name) return;
+                    const existing = cart.find(i => i.name === name);
+                    if (existing) {
+                        existing.qty += qty;
+                    } else {
+                        cart.push({
+                            name,
+                            price,
+                            qty
+                        });
+                    }
+                    qty = 1;
+                    syncQty();
+                    updateCartDisplay();
+                    showFloatingPlus(addBtn);
+                    const rect = addBtn.getBoundingClientRect();
+                    confetti(rect.left + rect.width / 2, rect.top, 18);
+                });
+            });
+        });
+
+        const checkoutBtn = document.getElementById("checkout-btn");
+        checkoutBtn.addEventListener("touchstart", (e) => {
+            handleIntent(e, () => {
+                if (cart.length === 0) {
+                    alert("Giỏ hàng trống!");
+                    return;
+                }
+                const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+                alert(`Tổng thanh toán: ${formatVND(total)}\nChuyển khoản: STK 0369006170 (MB Bank)`);
+            });
+        }, {
+            passive: false
+        });
+        checkoutBtn.addEventListener("click", (e) => {
+            handleIntent(e, () => {
+                if (cart.length === 0) {
+                    alert("Giỏ hàng trống!");
+                    return;
+                }
+                const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+                alert(`Tổng thanh toán: ${formatVND(total)}\nChuyển khoản: STK 0369006170 (MB Bank)`);
+            });
+        });
+
+        // Init
+        updateCartDisplay();
+    </script>
+</body>
+
+</html>
